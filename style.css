@@ -43,7 +43,7 @@ body {
 .sound-hint {
   position: absolute;
   left: 50%;
-  top: 22px;
+  top: calc(22px + env(safe-area-inset-top));
   transform: translateX(-50%);
   font-size: 0.8rem;
   letter-spacing: 0.06em;
@@ -66,8 +66,8 @@ body {
 
 .sound-btn {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
   width: 38px;
   height: 38px;
   border-radius: 50%;

@@ -1,0 +1,14 @@
+{
+  "name": "Happy Birthday Gia Thy",
+  "short_name": "Gia Thy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#030305",
+  "theme_color": "#030305",
+  "icons": [
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

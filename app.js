@@ -34,6 +34,15 @@
     if (musicOn) audio.playFrom(0);
   });
 
+  // Real fullscreen where the browser allows it (Android, desktop, iPad).
+  // iPhone Safari doesn't — there, "Add to Home Screen" opens the page full screen instead.
+  const goFullscreen = () => {
+    const el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) { try { const p = req.call(el); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+  };
+
   let musicOn = false;
   const startMusic = () => {
     if (musicOn) return;
@@ -48,6 +57,7 @@
   }
   window.addEventListener('pointerdown', (e) => {
     if (e.target.closest('#sound-btn')) return;
+    goFullscreen();
     startMusic();
     startShow();
   });
